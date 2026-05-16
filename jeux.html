@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Mont Saint-Michel</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-lora {
+            font-family: 'Lora', serif;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+            }
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(0);
+            }
+
+            25% {
+                transform: translateX(5px) translateY(-3px);
+            }
+
+            75% {
+                transform: translateX(-5px) translateY(3px);
+            }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .animate-wave {
+            animation: wave 4s ease-in-out infinite;
+        }
+
+        .btn-medieval {
+            background: linear-gradient(135deg, #8B7355 0%, #6B5344 50%, #8B7355 100%);
+            border: 3px solid #D4AF37;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-medieval:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .card-medieval {
+            background: linear-gradient(145deg, rgba(43, 45, 66, 0.95), rgba(30, 32, 48, 0.98));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, rgba(59, 62, 87, 0.9), rgba(43, 45, 66, 0.95));
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateX(5px);
+            background: linear-gradient(135deg, rgba(69, 72, 97, 0.9), rgba(53, 55, 76, 0.95));
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, rgba(34, 139, 34, 0.8), rgba(28, 110, 28, 0.9)) !important;
+            border-color: #4ade80 !important;
+        }
+
+        .option-btn.incorrect {
+            background: linear-gradient(135deg, rgba(185, 28, 28, 0.8), rgba(150, 20, 20, 0.9)) !important;
+            border-color: #f87171 !important;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #D4AF37, #F4D03F, #D4AF37);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .mont-silhouette {
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.3));
+        }
+
+        .score-badge {
+            background: linear-gradient(135deg, #D4AF37, #F4D03F);
+            color: #1a1a2e;
+        }
+    </style>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body class="h-full m-0 p-0 overflow-auto">
+    <div id="app" class="min-h-full w-full relative"
+        style="background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 30%, #2d2d44 60%, #1a1a2e 100%);">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none"><!-- Stars -->
+            <div class="absolute top-10 left-10 w-1 h-1 bg-white rounded-full opacity-60 animate-pulse"></div>
+            <div class="absolute top-20 right-20 w-1.5 h-1.5 bg-yellow-100 rounded-full opacity-40 animate-pulse"
+                style="animation-delay: 0.5s;"></div>
+            <div class="absolute top-32 left-1/4 w-1 h-1 bg-white rounded-full opacity-50 animate-pulse"
+                style="animation-delay: 1s;"></div>
+            <div class="absolute top-16 right-1/3 w-1 h-1 bg-yellow-50 rounded-full opacity-70 animate-pulse"
+                style="animation-delay: 1.5s;"></div>
+            <div class="absolute top-40 left-1/2 w-1.5 h-1.5 bg-white rounded-full opacity-30 animate-pulse"
+                style="animation-delay: 0.3s;"></div><!-- Moon -->
+            <div class="absolute top-8 right-12 w-16 h-16 rounded-full bg-gradient-to-br from-yellow-100 to-yellow-200 opacity-80 shadow-lg"
+                style="box-shadow: 0 0 60px rgba(255, 255, 200, 0.4);"></div><!-- Clouds -->
+            <div
+                class="absolute top-24 left-0 w-32 h-8 bg-gradient-to-r from-transparent via-slate-700/20 to-transparent rounded-full animate-wave">
+            </div>
+            <div class="absolute top-36 right-10 w-24 h-6 bg-gradient-to-r from-transparent via-slate-600/15 to-transparent rounded-full animate-wave"
+                style="animation-delay: 2s;"></div>
+        </div><!-- Mont Saint-Michel SVG Silhouette -->
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 mont-silhouette animate-float"
+            style="animation-duration: 6s;">
+            <svg width="400" height="250" viewbox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="opacity-20">
+                <path d="M200 10 L205 40 L210 35 L215 50 L200 45 L185 50 L190 35 L195 40 Z" fill="#D4AF37" />
+                <path
+                    d="M180 50 L220 50 L225 80 L215 75 L220 100 L210 95 L215 120 L185 120 L190 95 L180 100 L185 75 L175 80 Z"
+                    fill="#3d3d5c" />
+                <path
+                    d="M160 120 L240 120 L250 160 L235 155 L245 190 L225 185 L230 210 L170 210 L175 185 L155 190 L165 155 L150 160 Z"
+                    fill="#2d2d44" />
+                <path d="M140 210 L260 210 L280 250 L120 250 Z" fill="#1a1a2e" />
+                <path d="M100 240 L300 240 L320 250 L80 250 Z" fill="#0f0f23" /> <!-- Water reflection -->
+                <path d="M50 250 L350 250 L350 260 L50 260 Z" fill="url(#waterGradient)" opacity="0.3" />
+                <defs>
+                    <lineargradient id="waterGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#1a3a5c" />
+                        <stop offset="50%" style="stop-color:#2d4a6c" />
+                        <stop offset="100%" style="stop-color:#1a3a5c" />
+                    </lineargradient>
+                </defs>
+            </svg>
+        </div><!-- Game Container -->
+        <div class="relative z-10 flex flex-col items-center justify-center min-h-full p-4 sm:p-8">
+            <!-- Welcome Screen -->
+            <div id="welcome-screen"
+                class="card-medieval rounded-2xl p-6 sm:p-10 max-w-lg w-full text-center animate-fadeInUp">
+                <div class="mb-6">
+                    <svg class="w-20 h-20 mx-auto mb-4 animate-float" viewbox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="40" r="35" stroke="#D4AF37" stroke-width="2" fill="none" />
+                        <path d="M40 15 L42 25 L44 23 L46 30 L40 27 L34 30 L36 23 L38 25 Z" fill="#D4AF37" />
+                        <path d="M32 30 L48 30 L50 45 L44 42 L46 55 L34 55 L36 42 L30 45 Z" fill="#D4AF37" />
+                        <path d="M28 55 L52 55 L56 70 L24 70 Z" fill="#D4AF37" />
+                    </svg>
+                </div>
+                <h1 id="game-title" class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-400 mb-3"
+                    style="text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);">Quiz Mont Saint-Michel</h1>
+                <p id="welcome-message" class="font-lora text-slate-300 mb-6 text-sm sm:text-base leading-relaxed">
+                    Testez vos connaissances sur la Merveille de l'Occident ! Découvrez l'histoire, l'architecture et
+                    les mystères de ce lieu magique.</p>
+                <div class="mb-6"><input type="text" id="player-name" placeholder="Entrez votre nom, chevalier..."
+                        class="w-full px-4 py-3 rounded-lg bg-slate-800/50 border-2 border-amber-400/30 text-white font-lora placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors">
+                </div><button id="start-btn" onclick="startGame()"
+                    class="btn-medieval w-full py-4 rounded-lg font-cinzel text-lg text-amber-100 animate-pulse-glow">
+                    ⚔️ Commencer l'aventure ⚔️ </button>
+                <div class="mt-6 pt-4 border-t border-amber-400/20">
+                    <p class="font-lora text-xs text-slate-500">🏰 10 questions • ⏱️ Pas de limite de temps • 🏆
+                        Classement des meilleurs scores</p>
+                </div>
+            </div><!-- Quiz Screen -->
+            <div id="quiz-screen" class="hidden card-medieval rounded-2xl p-6 sm:p-8 max-w-2xl w-full animate-fadeInUp">
+                <!-- Progress Bar -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2"><span
+                            class="font-cinzel text-amber-400 text-sm">Question <span id="current-q">1</span>/10</span>
+                        <span class="font-cinzel text-amber-400 text-sm">Score: <span id="current-score">0</span></span>
+                    </div>
+                    <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="progress-bar h-full rounded-full transition-all duration-500"
+                            style="width: 10%;"></div>
+                    </div>
+                </div><!-- Question -->
+                <div class="mb-6">
+                    <h2 id="question-text" class="font-cinzel text-lg sm:text-xl text-white mb-2 leading-relaxed"></h2>
+                    <p id="question-hint" class="font-lora text-slate-400 text-sm italic"></p>
+                </div><!-- Options -->
+                <div id="options-container" class="space-y-3 mb-6"></div><!-- Feedback -->
+                <div id="feedback" class="hidden text-center p-4 rounded-lg mb-4">
+                    <p id="feedback-text" class="font-lora text-base"></p>
+                    <p id="feedback-detail" class="font-lora text-sm mt-2 opacity-80"></p>
+                </div><!-- Next Button --> <button id="next-btn" onclick="nextQuestion()"
+                    class="hidden btn-medieval w-full py-3 rounded-lg font-cinzel text-amber-100"> Question suivante →
+                </button>
+            </div><!-- Results Screen -->
+            <div id="results-screen"
+                class="hidden card-medieval rounded-2xl p-6 sm:p-10 max-w-lg w-full text-center animate-fadeInUp">
+                <div id="result-icon" class="text-6xl mb-4"></div>
+                <h2 id="result-title" class="font-cinzel text-2xl sm:text-3xl text-amber-400 mb-4"></h2>
+                <p id="result-message" class="font-lora text-slate-300 mb-6"></p>
+                <div class="score-badge inline-block px-8 py-4 rounded-xl mb-6">
+                    <p class="font-cinzel text-3xl font-bold"><span id="final-score">0</span>/10</p>
+                    <p class="font-lora text-sm">Points obtenus</p>
+                </div>
+                <div class="space-y-3"><button onclick="restartGame()"
+                        class="btn-medieval w-full py-3 rounded-lg font-cinzel text-amber-100"> 🔄 Rejouer </button>
+                    <button onclick="showLeaderboard()"
+                        class="option-btn w-full py-3 rounded-lg font-cinzel text-amber-200"> 🏆 Voir le classement
+                    </button>
+                </div>
+            </div><!-- Leaderboard Screen -->
+            <div id="leaderboard-screen"
+                class="hidden card-medieval rounded-2xl p-6 sm:p-8 max-w-lg w-full animate-fadeInUp">
+                <h2 class="font-cinzel text-2xl text-amber-400 mb-6 text-center">🏆 Tableau des Champions</h2>
+                <div id="leaderboard-list" class="space-y-3 mb-6 max-h-80 overflow-y-auto">
+                    <p class="font-lora text-slate-400 text-center py-8">Aucun score enregistré</p>
+                </div><button onclick="hideLeaderboard()"
+                    class="btn-medieval w-full py-3 rounded-lg font-cinzel text-amber-100"> ← Retour </button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Quiz Questions
+        const questions = [
+            {
+                question: "En quelle année l'abbaye du Mont Saint-Michel a-t-elle été fondée ?",
+                hint: "C'était au début du Moyen Âge...",
+                options: ["708", "966", "1023", "1154"],
+                correct: 0,
+                explanation: "L'évêque Aubert d'Avranches fonda un sanctuaire en 708 après une apparition de l'archange Michel."
+            },
+            {
+                question: "Quel surnom donne-t-on au Mont Saint-Michel ?",
+                hint: "Un titre prestigieux...",
+                options: ["La Perle de Normandie", "La Merveille de l'Occident", "Le Rocher Sacré", "L'Île des Anges"],
+                correct: 1,
+                explanation: "Ce surnom fait référence à l'ensemble des bâtiments gothiques construits au XIIIe siècle."
+            },
+            {
+                question: "Quelle est la hauteur totale du Mont Saint-Michel avec la flèche ?",
+                hint: "Plus haut qu'on ne le pense...",
+                options: ["92 mètres", "127 mètres", "157 mètres", "184 mètres"],
+                correct: 2,
+                explanation: "Avec sa flèche couronnée par la statue de l'archange, le Mont culmine à 157 mètres."
+            },
+            {
+                question: "Combien de marches faut-il gravir pour atteindre l'abbaye ?",
+                hint: "Un vrai pèlerinage !",
+                options: ["247 marches", "350 marches", "481 marches", "523 marches"],
+                correct: 1,
+                explanation: "Le Grand Degré compte environ 350 marches menant à l'entrée de l'abbaye."
+            },
+            {
+                question: "En quelle année le Mont Saint-Michel est-il devenu patrimoine mondial de l'UNESCO ?",
+                hint: "Dans les années 70-80...",
+                options: ["1972", "1979", "1985", "1991"],
+                correct: 1,
+                explanation: "Le Mont et sa baie ont été inscrits au patrimoine mondial de l'UNESCO en 1979."
+            },
+            {
+                question: "Quel phénomène naturel spectaculaire peut-on observer dans la baie ?",
+                hint: "L'eau arrive très vite...",
+                options: ["Des aurores boréales", "Les plus grandes marées d'Europe", "Des geysers", "Des tourbillons"],
+                correct: 1,
+                explanation: "Le marnage peut atteindre 15 mètres lors des grandes marées, parmi les plus importantes au monde."
+            },
+            {
+                question: "Que représente la statue dorée au sommet de la flèche ?",
+                hint: "Le protecteur du lieu...",
+                options: ["Saint Pierre", "L'archange Michel", "Charlemagne", "Saint Aubert"],
+                correct: 1,
+                explanation: "L'archange Michel terrassant le dragon domine le Mont du haut de ses 4,5 mètres."
+            },
+            {
+                question: "Durant quelle période le Mont a-t-il servi de prison ?",
+                hint: "Une période sombre de son histoire...",
+                options: ["Guerre de Cent Ans", "Révolution française", "Première Guerre mondiale", "Moyen Âge"],
+                correct: 1,
+                explanation: "De 1793 à 1863, l'abbaye fut transformée en prison, surnommée 'la Bastille des mers'."
+            },
+            {
+                question: "Quelle spécialité culinaire est emblématique du Mont Saint-Michel ?",
+                hint: "Un plat très aérien...",
+                options: ["Les galettes", "L'omelette de la Mère Poulard", "Les huîtres", "Le camembert"],
+                correct: 1,
+                explanation: "Annette Poulard créa cette omelette légendaire en 1888, célèbre pour sa texture soufflée."
+            },
+            {
+                question: "Combien de visiteurs le Mont Saint-Michel accueille-t-il environ chaque année ?",
+                hint: "Un des sites les plus visités de France...",
+                options: ["1 million", "2,5 millions", "3,5 millions", "5 millions"],
+                correct: 1,
+                explanation: "Le Mont accueille environ 2,5 millions de visiteurs par an, en faisant l'un des sites les plus visités de France."
+            }
+        ];
+
+        // Game State
+        let currentQuestion = 0;
+        let score = 0;
+        let playerName = "";
+        let allScores = [];
+        let answered = false;
+
+        // Default Configuration
+        const defaultConfig = {
+            game_title: "Quiz Mont Saint-Michel",
+            welcome_message: "Testez vos connaissances sur la Merveille de l'Occident ! Découvrez l'histoire, l'architecture et les mystères de ce lieu magique.",
+            start_button_text: "Commencer l'aventure",
+            primary_color: "#D4AF37",
+            secondary_color: "#2d2d44",
+            text_color: "#f1f5f9",
+            accent_color: "#8B7355",
+            background_color: "#1a1a2e",
+            font_family: "Cinzel",
+            font_size: 16
+        };
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    const title = config.game_title || defaultConfig.game_title;
+                    const message = config.welcome_message || defaultConfig.welcome_message;
+                    const btnText = config.start_button_text || defaultConfig.start_button_text;
+                    const primaryColor = config.primary_color || defaultConfig.primary_color;
+                    const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+                    const textColor = config.text_color || defaultConfig.text_color;
+                    const fontFamily = config.font_family || defaultConfig.font_family;
+                    const fontSize = config.font_size || defaultConfig.font_size;
+
+                    document.getElementById('game-title').textContent = title;
+                    document.getElementById('welcome-message').textContent = message;
+                    document.getElementById('start-btn').innerHTML = `⚔️ ${btnText} ⚔️`;
+
+                    // Apply colors
+                    document.getElementById('game-title').style.color = primaryColor;
+                    document.querySelectorAll('.card-medieval').forEach(el => {
+                        el.style.background = `linear-gradient(145deg, ${secondaryColor}f2, ${secondaryColor}fa)`;
+                        el.style.borderColor = `${primaryColor}4d`;
+                    });
+
+                    // Apply fonts
+                    document.querySelectorAll('.font-cinzel').forEach(el => {
+                        el.style.fontFamily = `${fontFamily}, Cinzel, serif`;
+                    });
+                    document.querySelectorAll('.font-lora').forEach(el => {
+                        el.style.fontFamily = `${fontFamily}, Lora, serif`;
+                    });
+
+                    // Apply font size
+                    document.body.style.fontSize = `${fontSize}px`;
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (v) => { config.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["game_title", config.game_title || defaultConfig.game_title],
+                    ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+                    ["start_button_text", config.start_button_text || defaultConfig.start_button_text]
+                ])
+            });
+        }
+
+        // Initialize Data SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                allScores = data.sort((a, b) => b.score - a.score);
+                updateLeaderboardUI();
+            }
+        };
+
+        async function initDataSdk() {
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (!result.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+        }
+        initDataSdk();
+
+        function updateLeaderboardUI() {
+            const list = document.getElementById('leaderboard-list');
+            if (allScores.length === 0) {
+                list.innerHTML = '<p class="font-lora text-slate-400 text-center py-8">Aucun score enregistré</p>';
+                return;
+            }
+
+            list.innerHTML = allScores.slice(0, 10).map((entry, index) => {
+                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`;
+                const date = new Date(entry.date).toLocaleDateString('fr-FR');
+                return `
+          <div class="flex items-center justify-between p-3 rounded-lg option-btn">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">${medal}</span>
+              <div>
+                <p class="font-cinzel text-amber-200">${entry.player_name || 'Anonyme'}</p>
+                <p class="font-lora text-xs text-slate-500">${date}</p>
+              </div>
+            </div>
+            <span class="score-badge px-3 py-1 rounded-full font-cinzel font-bold">${entry.score}/10</span>
+          </div>
+        `;
+            }).join('');
+        }
+
+        function startGame() {
+            playerName = document.getElementById('player-name').value.trim() || 'Chevalier Anonyme';
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('leaderboard-screen').classList.add('hidden');
+
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            const q = questions[currentQuestion];
+
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('current-score').textContent = score;
+            document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('question-hint').textContent = `💡 ${q.hint}`;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = q.options.map((opt, i) => `
+        <button onclick="selectAnswer(${i})" class="option-btn w-full p-4 rounded-lg text-left font-lora text-slate-200 hover:text-white" data-index="${i}">
+          <span class="inline-block w-8 h-8 rounded-full bg-amber-400/20 text-amber-400 text-center leading-8 mr-3 font-cinzel">${String.fromCharCode(65 + i)}</span>
+          ${opt}
+        </button>
+      `).join('');
+
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+        }
+
+        function selectAnswer(index) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQuestion];
+            const buttons = document.querySelectorAll('#options-container button');
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.correct) {
+                    btn.classList.add('correct');
+                } else if (i === index && i !== q.correct) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            const feedback = document.getElementById('feedback');
+            const feedbackText = document.getElementById('feedback-text');
+            const feedbackDetail = document.getElementById('feedback-detail');
+
+            if (index === q.correct) {
+                score++;
+                document.getElementById('current-score').textContent = score;
+                feedback.className = 'text-center p-4 rounded-lg mb-4 bg-green-900/50 border border-green-500/30';
+                feedbackText.textContent = '✨ Excellente réponse !';
+            } else {
+                feedback.className = 'text-center p-4 rounded-lg mb-4 bg-red-900/50 border border-red-500/30';
+                feedbackText.textContent = '❌ Ce n\'est pas la bonne réponse...';
+            }
+
+            feedbackDetail.textContent = q.explanation;
+            feedback.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? 'Voir les résultats →' : 'Question suivante →';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion >= questions.length) {
+                showResults();
+            } else {
+                showQuestion();
+            }
+        }
+
+        async function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            const resultIcon = document.getElementById('result-icon');
+            const resultTitle = document.getElementById('result-title');
+            const resultMessage = document.getElementById('result-message');
+            document.getElementById('final-score').textContent = score;
+
+            if (score === 10) {
+                resultIcon.textContent = '👑';
+                resultTitle.textContent = 'Maître du Mont !';
+                resultMessage.textContent = `Félicitations ${playerName} ! Vous êtes un véritable expert du Mont Saint-Michel. L'archange Michel serait fier de vous !`;
+            } else if (score >= 7) {
+                resultIcon.textContent = '🏰';
+                resultTitle.textContent = 'Noble Chevalier !';
+                resultMessage.textContent = `Bravo ${playerName} ! Vos connaissances sont impressionnantes. Vous méritez votre place parmi les défenseurs du Mont !`;
+            } else if (score >= 5) {
+                resultIcon.textContent = '⚔️';
+                resultTitle.textContent = 'Apprenti Pèlerin';
+                resultMessage.textContent = `Bien joué ${playerName} ! Vous êtes sur la bonne voie. Continuez à explorer les mystères du Mont !`;
+            } else {
+                resultIcon.textContent = '📚';
+                resultTitle.textContent = 'Novice du Mont';
+                resultMessage.textContent = `${playerName}, le Mont a encore beaucoup de secrets à vous révéler. Revenez après avoir étudié son histoire !`;
+            }
+
+            // Save score to Data SDK
+            if (window.dataSdk && allScores.length < 999) {
+                const saveBtn = document.querySelector('#results-screen button');
+                if (saveBtn) {
+                    saveBtn.disabled = true;
+                    saveBtn.textContent = 'Sauvegarde...';
+                }
+
+                const result = await window.dataSdk.create({
+                    player_name: playerName,
+                    score: score,
+                    total_questions: questions.length,
+                    date: new Date().toISOString()
+                });
+
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = '🔄 Rejouer';
+                }
+
+                if (!result.isOk) {
+                    console.error("Failed to save score");
+                }
+            }
+        }
+
+        function restartGame() {
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('leaderboard-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            document.getElementById('player-name').value = playerName !== 'Chevalier Anonyme' ? playerName : '';
+        }
+
+        function showLeaderboard() {
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('leaderboard-screen').classList.remove('hidden');
+        }
+
+        function hideLeaderboard() {
+            document.getElementById('leaderboard-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+        }
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9daac43281736fa5',t:'MTc3MzIzNDI4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
