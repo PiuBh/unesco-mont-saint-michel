@@ -19,13 +19,14 @@ Le projet a suivi une méthodologie professionnelle complète :
 
 ## Équipe & rôles
 
-| Membre | Rôle |
+Projet réalisé en groupe de 5 étudiants.
+
+| Rôle | Description |
 |---|---|
-| **BHATT Piyush** | **Chef de projet** — coordination de l'équipe, animation des réunions, répartition des tâches, personas, questionnaire utilisateur, présentation Canva, aide au développement |
-| Membre 2 | Développement |
-| Membre 3 | Développement |
-| Membre 4 | Design / Maquettage |
-| Membre 5 | Contenu / Recherche |
+| **Chef de projet** | Coordination de l'équipe, animation des réunions, répartition des tâches, personas, questionnaire utilisateur, présentation Canva, aide au développement |
+| Développement (×2) | Intégration HTML/CSS/JS |
+| Design | Wireframing et maquette haute fidélité |
+| Contenu | Recherche et rédaction |
 
 ## Fonctionnalités
 
